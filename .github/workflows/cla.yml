@@ -5,7 +5,8 @@ name: cla
 # Every repository in The-40-Thieves runs this through a thin caller at .github/workflows/cla.yml
 # (copy it from workflow-templates/cla.yml). GitHub does not inherit workflows from this repository,
 # so the caller is what makes the check run. The agreement link, allowlist, comments and action pin
-# all live here, and a change here reaches every repository on its next pull request.
+# all live here. Callers pin this file to a commit, so a change here reaches a repository when its pin
+# is bumped.
 #
 # Signatures: with the org secret CLA_SIGNATURES_TOKEN set, every signature goes to one record on the
 # `cla-signatures` branch of The-40-Thieves/.github, so a contributor signs once for the whole
