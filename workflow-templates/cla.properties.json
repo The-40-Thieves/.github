@@ -1,0 +1,6 @@
+{
+  "name": "The 40 Thieves CLA",
+  "description": "Asks first-time contributors to sign The 40 Thieves Contributor License Agreement before a pull request can merge.",
+  "iconName": "octicon law",
+  "categories": ["Automation"]
+}

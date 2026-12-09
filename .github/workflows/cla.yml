@@ -1,0 +1,70 @@
+name: cla
+
+# The 40 Thieves Contributor License Agreement, enforced org-wide.
+#
+# Every repository in The-40-Thieves runs this through a thin caller at .github/workflows/cla.yml
+# (copy it from workflow-templates/cla.yml). GitHub does not inherit workflows from this repository,
+# so the caller is what makes the check run. The agreement link, allowlist, comments and action pin
+# all live here, and a change here reaches every repository on its next pull request.
+#
+# Signatures: with the org secret CLA_SIGNATURES_TOKEN set, every signature goes to one record on the
+# `cla-signatures` branch of The-40-Thieves/.github, so a contributor signs once for the whole
+# organization. Without it, each repository keeps its own record on its own `cla-signatures` branch
+# (sign once per repository). The token is a fine-grained PAT: resource owner The-40-Thieves,
+# repository access `.github` only, permission Contents: read and write.
+#
+# Callers trigger on pull_request_target and issue_comment, which run with the base repository's
+# token and secrets. This workflow never checks out or runs pull request code: the action only reads
+# PR metadata and comments.
+on:
+  workflow_call:
+    inputs:
+      extra-allowlist:
+        description: Comma-separated GitHub logins or bot names added to the org allowlist for one repository.
+        type: string
+        default: ""
+    secrets:
+      CLA_SIGNATURES_TOKEN:
+        required: false
+
+permissions:
+  actions: write
+  contents: write # commit signatures to the cla-signatures branch
+  pull-requests: write
+  statuses: write
+
+jobs:
+  cla:
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request &&
+        (github.event.comment.body == 'recheck' ||
+         github.event.comment.body == 'I have read The 40 Thieves Contributor License Agreement and I hereby sign it.'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: contributor-assistant/github-action@ca4a40a7d1004f18d9960b404b97e5f30a505a08 # v2.6.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PERSONAL_ACCESS_TOKEN: ${{ secrets.CLA_SIGNATURES_TOKEN }}
+        with:
+          path-to-signatures: signatures/cla.json
+          path-to-document: https://github.com/The-40-Thieves/.github/blob/main/CLA.md
+          branch: cla-signatures
+          # Empty values make the action store signatures in the calling repository instead.
+          remote-organization-name: ${{ secrets.CLA_SIGNATURES_TOKEN != '' && 'The-40-Thieves' || '' }}
+          remote-repository-name: ${{ secrets.CLA_SIGNATURES_TOKEN != '' && '.github' || '' }}
+          # The maintainer is the grantee; Claude is the maintainer's agent; the named bots only bump
+          # dependencies or run workflows. Bots are listed by name, never `*[bot]`: anyone can create
+          # a GitHub App, so a wildcard would let any app-authored PR skip the CLA. Entries are
+          # compared to the committer's login exactly (case-sensitive): Claude's is `claude`.
+          allowlist: suavecito585,claude,dependabot[bot],renovate[bot],github-actions[bot],codspeed[bot]${{ inputs.extra-allowlist != '' && format(',{0}', inputs.extra-allowlist) || '' }}
+          custom-pr-sign-comment: I have read The 40 Thieves Contributor License Agreement and I hereby sign it.
+          custom-notsigned-prcomment: >-
+            Thank you for your contribution. Before it can be merged, please read
+            [The 40 Thieves Contributor License Agreement](https://github.com/The-40-Thieves/.github/blob/main/CLA.md)
+            and sign it by posting the comment below on this pull request. You sign once.
+            If you contribute for an employer, they also need the
+            [Corporate CLA](https://github.com/The-40-Thieves/.github/blob/main/CLA-CORPORATE.md).
+          custom-allsigned-prcomment: All contributors have signed The 40 Thieves Contributor License Agreement.
+          # Locking a merged PR keeps its sign comment from being edited or deleted afterwards.
+          lock-pullrequest-aftermerge: true
