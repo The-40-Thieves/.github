@@ -42,6 +42,36 @@ jobs:
          github.event.comment.body == 'I have read The 40 Thieves Contributor License Agreement and I hereby sign it.'))
     runs-on: ubuntu-latest
     steps:
+      # The action writes to the `cla-signatures` branch but never creates it. Without the org
+      # store, create it in this repository on first use: an orphan commit holding only an empty
+      # signatures file, so the branch carries no code or workflow files.
+      - name: Ensure the repository signature branch exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ORG_STORE_TOKEN: ${{ secrets.CLA_SIGNATURES_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -n "$ORG_STORE_TOKEN" ]; then
+            echo "Org signature store in use; nothing to create here."
+            exit 0
+          fi
+          repo="$GITHUB_REPOSITORY"
+          if gh api "repos/$repo/branches/cla-signatures" --silent 2>/dev/null; then
+            echo "cla-signatures already exists in $repo."
+            exit 0
+          fi
+          tree=$(jq -n '{tree: [{path: "signatures/cla.json", mode: "100644", type: "blob",
+            content: "{\n   \"signedContributors\": []\n}"}]}' \
+            | gh api "repos/$repo/git/trees" --input - --jq .sha)
+          commit=$(jq -n --arg tree "$tree" '{message: "Creating file for storing CLA Signatures", tree: $tree, parents: []}' \
+            | gh api "repos/$repo/git/commits" --input - --jq .sha)
+          # A concurrent run may have created it between the check and here; that is fine.
+          if ! jq -n --arg sha "$commit" '{ref: "refs/heads/cla-signatures", sha: $sha}' \
+            | gh api "repos/$repo/git/refs" --input - --silent; then
+            gh api "repos/$repo/branches/cla-signatures" --silent
+          fi
+          echo "Created cla-signatures in $repo."
+
       - uses: contributor-assistant/github-action@ca4a40a7d1004f18d9960b404b97e5f30a505a08 # v2.6.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
