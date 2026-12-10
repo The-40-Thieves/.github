@@ -11,7 +11,7 @@ These are the org-wide defaults. A repository's own `CONTRIBUTING.md` adds to th
 
 Each repository states its license in its `LICENSE` file. Your contribution is licensed to the public under that license.
 
-**Contributor License Agreement.** Before your first pull request can merge, sign [The 40 Thieves Contributor License Agreement](CLA.md). It gives the maintainer a permanent copyright and patent license to your contribution, including the right to license it under other terms, open source or commercial, in the future. You keep the copyright. The `cla` check comments on your first pull request with the exact sentence to post; posting it signs the agreement. One agreement covers every repository in the organization. If you contribute as part of your job, your employer also signs the [Corporate CLA](CLA-CORPORATE.md).
+**Contributor License Agreement.** Before your first pull request can merge, sign [The 40 Thieves Contributor License Agreement](CLA.md). It gives the maintainer a permanent copyright and patent license to your contribution, including the right to license it under other terms, open source or commercial, in the future. You keep the copyright. CLA Assistant comments on your first pull request with a link: sign in with GitHub there and accept the agreement. One signature covers every repository in the organization. If you contribute as part of your job, your employer also signs the [Corporate CLA](CLA-CORPORATE.md).
 
 Repositories that also require a DCO sign-off (`Signed-off-by:` on every commit) say so in their own `CONTRIBUTING.md`.
 

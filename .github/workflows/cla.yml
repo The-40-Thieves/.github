@@ -1,6 +1,10 @@
 name: cla
 
-# The 40 Thieves Contributor License Agreement, enforced org-wide.
+# The 40 Thieves Contributor License Agreement: FALLBACK ONLY.
+#
+# The CLA is enforced org-wide by the CLA Assistant GitHub App (cla-assistant.io), linked to
+# The-40-Thieves with the agreement in a Gist. No repository calls this workflow any more. It is kept
+# so a repository can be switched back to the Action quickly if CLA Assistant is unavailable.
 #
 # Every repository in The-40-Thieves runs this through a thin caller at .github/workflows/cla.yml
 # (copy it from workflow-templates/cla.yml). GitHub does not inherit workflows from this repository,
