@@ -1,38 +1,37 @@
-[![The 40 Thieves. Tools first.](https://the40thieves.dev/og/banner.svg?v=ad2de5f3)](https://the40thieves.dev)
+[![The 40 Thieves](https://the40thieves.dev/og/banner.svg?v=c150b99f)](https://the40thieves.dev)
 
-Open-source developer tools, each with one measured claim and a one-line install.
+I build open-source tools. Explore each project for examples, documentation and installation instructions.
 
-[![agent-graph](https://the40thieves.dev/og/card/agent-graph.svg?v=7666ecd6)](https://the40thieves.dev/agent-graph/)
-[![alexandria-mcp](https://the40thieves.dev/og/card/alexandria-mcp.svg?v=2ec599a9)](https://the40thieves.dev/alexandria-mcp/)
-[![audio-forge](https://the40thieves.dev/og/card/audio-forge.svg?v=6b4ef2a6)](https://the40thieves.dev/audio-forge/)
-[![codecalc](https://the40thieves.dev/og/card/codecalc.svg?v=72f4d16b)](https://the40thieves.dev/codecalc/)
-[![reliquary-tc](https://the40thieves.dev/og/card/reliquary-tc.svg?v=c394425c)](https://the40thieves.dev/reliquary-tc/)
+[Website](https://the40thieves.dev) · [Projects](https://the40thieves.dev/projects/) · [Documentation](https://docs.the40thieves.dev/) · [Changelog](https://the40thieves.dev/changelog/)
 
 ## Projects
 
-| Project | What it is | Latest release | Install |
-| --- | --- | --- | --- |
-| [agent-graph](https://the40thieves.dev/agent-graph/) | Trace a file across coding sessions. Search one history for changes made by Claude Code, Codex, Cursor and other agents. | none yet | `cargo install --git https://github.com/The-40-Thieves/agent-graph.git agent-graph --locked` |
-| [alexandria-mcp](https://the40thieves.dev/alexandria-mcp/) | Search, read and cite across 152 public digital libraries from any MCP client: papers, books, law, government records, advisories, news and developer docs. | [v11.0.0](https://github.com/The-40-Thieves/alexandria-mcp/releases/tag/v11.0.0) 2026-09-05 | `npx -y @the-40-thieves/alexandria-mcp` |
-| [audio-forge](https://the40thieves.dev/audio-forge/) | An audio delivery pipeline AI agents can drive: a track and a target in, a spec-compliant master and a measured ship-or-not report out. | none yet | `git clone https://github.com/The-40-Thieves/audio-forge && cd audio-forge && cargo build --release -p forge-mcp` |
-| [codecalc](https://the40thieves.dev/codecalc/) | A calculator, a code runner and a logic checker for AI agents: 51 MCP tools across 31 languages, sandboxed in Rust, no LLM in the loop. | [v0.13.0](https://github.com/The-40-Thieves/codecalc/releases/tag/v0.13.0) 2026-09-21 | `uvx 'codecalc[full]' setup --write` |
-| [reliquary-tc](https://the40thieves.dev/reliquary-tc/) | Give agents access to your Obsidian vault over MCP. Set folder permissions, confirm destructive changes and review every tool call. | [v2.0.1](https://github.com/The-40-Thieves/reliquary-tc/releases/tag/v2.0.1) 2026-11-13 | `npx reliquary-tc /path/to/vault` |
+| Project | What it does | GitHub |
+| --- | --- | --- |
+| [aetheris-rs](https://the40thieves.dev/aetheris-rs/) | Aetheris is a cross-platform machine-telemetry client built with Rust and Tauri. | [Source](https://github.com/The-40-Thieves/aetheris-rs) |
+| [agent-graph](https://the40thieves.dev/agent-graph/) | Trace a file across coding sessions. | [Source](https://github.com/The-40-Thieves/agent-graph) |
+| [alexandria-mcp](https://the40thieves.dev/alexandria-mcp/) | Search, read and cite across 152 public digital libraries from any MCP client: papers, books, law, government records, advisories,… | [Source](https://github.com/The-40-Thieves/alexandria-mcp) |
+| [audio-forge](https://the40thieves.dev/audio-forge/) | An audio delivery pipeline AI agents can drive: a track and a target in, a spec-compliant master and a measured ship-or-not report out. | [Source](https://github.com/The-40-Thieves/audio-forge) |
+| [caravanserai](https://the40thieves.dev/caravanserai/) | Agent-to-agent messaging and kanban board for AI coding fleets: idempotent sends, edge-kind permissions, card leases, signed… | [Source](https://github.com/The-40-Thieves/caravanserai) |
+| [codecalc](https://the40thieves.dev/codecalc/) | A calculator, a code runner and a logic checker for AI agents: 51 MCP tools across 31 languages, sandboxed in Rust, no LLM in the loop. | [Source](https://github.com/The-40-Thieves/codecalc) |
+| [deepmind-math-ds](https://the40thieves.dev/deepmind-math-ds/) | Unified DeepMind Mathematics (AlphaGeometry DD+AR, AlphaProof/Lean 4, FunSearch), Combinatorial &amp; Graph Solvers (OR-Tools, Z3,… | [Source](https://github.com/The-40-Thieves/deepmind-math-ds) |
+| [.github](https://the40thieves.dev/github/) | Org-wide community files for The 40 Thieves: contributing, security policy, code of conduct, issue forms, reusable workflows | [Source](https://github.com/The-40-Thieves/.github) |
+| [homebrew-tap](https://the40thieves.dev/homebrew-tap/) | Homebrew tap for The 40 Thieves tools | [Source](https://github.com/The-40-Thieves/homebrew-tap) |
+| [own-the-house](https://the40thieves.dev/own-the-house/) | Stand up your own single-host AI substrate in a weekend. | [Source](https://github.com/The-40-Thieves/own-the-house) |
+| [reliquary-tc](https://the40thieves.dev/reliquary-tc/) | Give agents access to your Obsidian vault over MCP. | [Source](https://github.com/The-40-Thieves/reliquary-tc) |
+| [Suavecitos-Soundboost.AI-Toolkit](https://the40thieves.dev/suavecitos-soundboost-ai-toolkit/) | Master, split, tag, and ship your tracks from the terminal, your AI agent, or REAPER. | [Source](https://github.com/The-40-Thieves/Suavecitos-Soundboost.AI-Toolkit) |
+| [the40thieves.dev](https://the40thieves.dev/the40thieves-dev/) | The 40 Thieves hub site: Astro on Cloudflare Workers | [Source](https://github.com/The-40-Thieves/the40thieves.dev) |
 
-Product pages, install snippets for each client and the release notes live at [the40thieves.dev](https://the40thieves.dev). Releases feed: https://the40thieves.dev/releases.xml. Machine-readable index: https://the40thieves.dev/manifest.json.
+## Recent releases
 
-## Also on GitHub
+- [reliquary-tc v2.0.1](https://github.com/The-40-Thieves/reliquary-tc/releases/tag/v2.0.1) · 2026-11-13
+- [codecalc v0.13.0](https://github.com/The-40-Thieves/codecalc/releases/tag/v0.13.0) · 2026-09-21
+- [alexandria-mcp v11.0.0](https://github.com/The-40-Thieves/alexandria-mcp/releases/tag/v11.0.0) · 2026-09-05
 
-- [aetheris-rs](https://github.com/The-40-Thieves/aetheris-rs)
-- [caravanserai](https://github.com/The-40-Thieves/caravanserai)
-- [deepmind-math-ds](https://github.com/The-40-Thieves/deepmind-math-ds)
-- [.github](https://github.com/The-40-Thieves/.github)
-- [homebrew-tap](https://github.com/The-40-Thieves/homebrew-tap)
-- [own-the-house](https://github.com/The-40-Thieves/own-the-house)
-- [Suavecitos-Soundboost.AI-Toolkit](https://github.com/The-40-Thieves/Suavecitos-Soundboost.AI-Toolkit)
-- [the40thieves.dev](https://github.com/The-40-Thieves/the40thieves.dev)
+[Release feed](https://the40thieves.dev/releases.xml) · [Project catalog](https://the40thieves.dev/manifest.json)
 
 ## Contributing
 
-Contributions are welcome on every project: [CONTRIBUTING](../CONTRIBUTING.md). Security reports: [SECURITY](../SECURITY.md). Conduct: [CODE_OF_CONDUCT](../CODE_OF_CONDUCT.md).
+[Contributing](../CONTRIBUTING.md) · [Security](../SECURITY.md) · [Code of conduct](../CODE_OF_CONDUCT.md)
 
-Last updated 2026-12-12 from the40thieves.dev at commit 926ea48. This file is generated by the hub deploy; edits here are overwritten.
+Last updated 2026-12-15 from the40thieves.dev at commit 4de0fd8. This file is generated by the hub deploy. Local edits will be overwritten.
