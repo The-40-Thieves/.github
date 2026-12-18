@@ -7,6 +7,7 @@
 This repository holds the shared contribution guidelines, security policy and community files for The 40 Thieves.
 
 - [Contributing](CONTRIBUTING.md)
+- For reproducible bugs, open an issue in the affected project and include its version, the steps to reproduce and the expected result. Report vulnerabilities privately through the [security contact](https://the40thieves.dev/.well-known/security.txt).
 - [Security policy](SECURITY.md)
 - [Code of conduct](CODE_OF_CONDUCT.md)
 
