@@ -1,4 +1,4 @@
-[![The 40 Thieves](https://the40thieves.dev/og/banner.svg?v=08495e2c)](https://the40thieves.dev)
+[![The 40 Thieves](https://the40thieves.dev/og/banner.svg?v=87fed402)](https://the40thieves.dev)
 
 I build and maintain these projects independently. Choose a project to learn how it works or open its source on GitHub.
 
@@ -38,6 +38,9 @@ Set up a self-hosted AI environment.
 
 **[Reliquary-TC](https://the40thieves.dev/reliquary-tc/)** · [Source](https://github.com/The-40-Thieves/reliquary-tc)  
 Connect coding agents to your Obsidian vault.
+
+**[scoop-bucket](https://the40thieves.dev/scoop-bucket/)** · [Source](https://github.com/The-40-Thieves/scoop-bucket)  
+Scoop bucket for The 40 Thieves tools
 
 **[SoundBoost.ai Toolkit](https://the40thieves.dev/suavecitos-soundboost-ai-toolkit/)** · [Source](https://github.com/The-40-Thieves/Suavecitos-Soundboost.AI-Toolkit)  
 Master, split, and tag tracks in a terminal or REAPER.
