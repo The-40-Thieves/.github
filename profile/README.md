@@ -51,7 +51,7 @@ Explore how this site pulls project data from GitHub.
 
 ## Recent releases
 
-- [Agent Graph v0.1.0](https://github.com/The-40-Thieves/agent-graph/releases/tag/v0.1.0) · 2026-12-21
+- [Agent Graph v0.1.1](https://github.com/The-40-Thieves/agent-graph/releases/tag/v0.1.1) · 2026-12-22
 - [Reliquary-TC v2.0.1](https://github.com/The-40-Thieves/reliquary-tc/releases/tag/v2.0.1) · 2026-11-13
 - [Codecalc v0.13.0](https://github.com/The-40-Thieves/codecalc/releases/tag/v0.13.0) · 2026-09-21
 - [Alexandria MCP v11.0.0](https://github.com/The-40-Thieves/alexandria-mcp/releases/tag/v11.0.0) · 2026-09-05
