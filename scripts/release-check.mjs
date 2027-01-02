@@ -6,6 +6,8 @@ import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const STABLE = /^v(\d+)\.(\d+)\.(\d+)$/;
+// X.Y.Z, alone or with a pre-release as npm and Cargo write it (-rc.1) or as Python does (rc1, .dev1).
+const VERSION = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+|(a|b|rc)\d+|\.dev\d+)?$/;
 
 /** The version a repository's root manifests declare, or null. `files` maps a file name to its text. */
 export function declaredVersion(files) {
@@ -58,6 +60,7 @@ export function problems({ version, tags, released }) {
   const found = [];
   // A version this script cannot read must not pass as a correct one.
   if (!version) found.push(`no version found in the root manifests (newest tag: ${newest})`);
+  else if (!VERSION.test(version)) found.push(`the manifest version ${version} is not X.Y.Z`);
   // A pre-release such as 2.1.0-dev marks work in progress, so it needs no tag.
   if (version && STABLE.test(`v${version}`) && !tags.includes(`v${version}`)) {
     found.push(`the manifest says ${version}, but there is no tag v${version} (newest: ${newest})`);
