@@ -27,6 +27,8 @@ jobs:
         with:
           node-version: 26
       - run: node --test scripts/release-check.test.mjs
-      - run: node scripts/release-check.mjs
+      # A pull request from a fork runs its own copy of the script, so it gets the tests above but no token.
+      - if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        run: node scripts/release-check.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

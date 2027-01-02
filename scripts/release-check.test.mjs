@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { declaredVersion, newestTag, problems } from './release-check.mjs';
+import { declaredVersion, newestTag, problems, survey } from './release-check.mjs';
 
 test('reads the version from each kind of manifest', () => {
   assert.equal(declaredVersion({ 'package.json': '{"version":"2.0.1"}' }), '2.0.1');
@@ -49,4 +49,15 @@ test('a private package.json gives way to the manifest of the product', () => {
 test('a released repository whose version cannot be read fails', () => {
   const version = declaredVersion({ 'Cargo.toml': '[workspace]\npackage.version = "1.2.0"' });
   assert.match(problems({ version, tags: ['v1.0.0'], released: true })[0], /no version found/);
+});
+
+test('a repository that cannot be read fails alone, and the others are still reported', async () => {
+  const good = { version: '1.0.0', tags: ['v1.0.0'], released: true };
+  const { rows, failed } = await survey(['a', 'broken', 'c'], async (name) =>
+    name === 'broken' ? { ...good, version: declaredVersion({ 'package.json': '{ not json' }) } : good,
+  );
+  assert.equal(failed, 1);
+  assert.match(rows[0], /\| ok \|$/);
+  assert.match(rows[1], /could not be read/);
+  assert.match(rows[2], /\| ok \|$/);
 });

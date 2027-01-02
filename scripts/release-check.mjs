@@ -74,7 +74,7 @@ async function github(path, { raw = false, missing } = {}) {
     },
   });
   if (response.status === 404 && missing !== undefined) return missing;
-  // Any other failure must stop the run: an unread repository is not a passing one.
+  // Any other failure is thrown: an unread repository must not look like a passing one.
   if (!response.ok) throw new Error(`GET ${path}: HTTP ${response.status}`);
   return raw ? response.text() : response.json();
 }
@@ -99,23 +99,38 @@ async function look(repo) {
   return { version: declaredVersion(files), tags, released: Boolean(release && !release.draft) };
 }
 
-async function main(org) {
-  const repos = (await pages(`orgs/${org}/repos?type=public`)).filter((r) => !r.archived && !r.fork);
-  if (!repos.length) throw new Error(`no public repositories found in ${org}`);
+/** One table row per repository. One that cannot be read is a failed row, so the others are still reported. */
+export async function survey(names, read) {
   const rows = [];
   let failed = 0;
-  for (const { full_name, name } of repos.sort((a, b) => a.name.localeCompare(b.name))) {
-    const state = await look(full_name);
-    const found = problems(state);
+  for (const name of names) {
+    let state = { version: null, tags: [] };
+    let found;
+    try {
+      state = await read(name);
+      found = problems(state);
+    } catch (error) {
+      found = [`could not be read: ${error.message.replace(/[|\r\n]+/g, ' ')}`];
+    }
     failed += found.length > 0;
     const newest = newestTag(state.tags);
     rows.push(`| ${name} | ${state.version ?? '-'} | ${newest ?? '-'} | ${found.join('; ') || (newest ? 'ok' : 'never released')} |`);
   }
+  return { rows, failed };
+}
+
+async function main(org) {
+  const names = (await pages(`orgs/${org}/repos?type=public`))
+    .filter((repo) => !repo.archived && !repo.fork)
+    .map((repo) => repo.name)
+    .sort((a, b) => a.localeCompare(b));
+  if (!names.length) throw new Error(`no public repositories found in ${org}`);
+  const { rows, failed } = await survey(names, (name) => look(`${org}/${name}`));
   const report = ['| Repository | Manifest | Newest tag | Result |', '|---|---|---|---|', ...rows].join('\n');
   console.log(report);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${report}\n`);
   if (failed) {
-    console.error(`${failed} repositories break the release rule`);
+    console.error(`${failed} repositories break the release rule or could not be read`);
     process.exitCode = 1;
   }
 }
