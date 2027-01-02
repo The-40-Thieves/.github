@@ -38,5 +38,15 @@ test('a tag without a Release fails', () => {
 test('work in progress and repositories that never released pass', () => {
   assert.deepEqual(problems({ version: '1.2.0-dev', tags: ['v1.1.0'], released: true }), []);
   assert.deepEqual(problems({ version: '0.1.0', tags: [], released: false }), []);
-  assert.deepEqual(problems({ version: null, tags: ['v1.0.0'], released: true }), []);
+});
+
+test('a private package.json gives way to the manifest of the product', () => {
+  const tooling = '{"private":true,"version":"0.0.1"}';
+  assert.equal(declaredVersion({ 'package.json': tooling, 'Cargo.toml': '[package]\nversion = "1.2.3"' }), '1.2.3');
+  assert.equal(declaredVersion({ 'package.json': tooling }), '0.0.1');
+});
+
+test('a released repository whose version cannot be read fails', () => {
+  const version = declaredVersion({ 'Cargo.toml': '[workspace]\npackage.version = "1.2.0"' });
+  assert.match(problems({ version, tags: ['v1.0.0'], released: true })[0], /no version found/);
 });

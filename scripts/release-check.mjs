@@ -9,10 +9,8 @@ const STABLE = /^v(\d+)\.(\d+)\.(\d+)$/;
 
 /** The version a repository's root manifests declare, or null. `files` maps a file name to its text. */
 export function declaredVersion(files) {
-  if (files['package.json']) {
-    const { version } = JSON.parse(files['package.json']);
-    if (version) return version;
-  }
+  const npm = files['package.json'] ? JSON.parse(files['package.json']) : {};
+  if (npm.version && !npm.private) return npm.version;
   for (const [name, sections] of [
     ['Cargo.toml', ['workspace.package', 'package']],
     ['pyproject.toml', ['project']],
@@ -22,7 +20,8 @@ export function declaredVersion(files) {
       if (version) return version;
     }
   }
-  return null;
+  // A private package.json beside a Cargo.toml or pyproject.toml is often only for tooling, so it comes last.
+  return npm.version ?? null;
 }
 
 function tomlVersion(text, section) {
@@ -57,6 +56,8 @@ export function problems({ version, tags, released }) {
   const newest = newestTag(tags);
   if (!newest) return [];
   const found = [];
+  // A version this script cannot read must not pass as a correct one.
+  if (!version) found.push(`no version found in the root manifests (newest tag: ${newest})`);
   // A pre-release such as 2.1.0-dev marks work in progress, so it needs no tag.
   if (version && STABLE.test(`v${version}`) && !tags.includes(`v${version}`)) {
     found.push(`the manifest says ${version}, but there is no tag v${version} (newest: ${newest})`);
