@@ -6,8 +6,8 @@ import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const STABLE = /^v(\d+)\.(\d+)\.(\d+)$/;
-// X.Y.Z, alone or with a pre-release as npm and Cargo write it (-rc.1) or as Python does (rc1, .dev1).
-const VERSION = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+|(a|b|rc)\d+|\.dev\d+)?$/;
+// X.Y.Z, alone or followed by a pre-release or build part: -rc.1, +build.5, rc1, .dev1.
+const VERSION = /^\d+\.\d+\.\d+($|[-+a-z]|\.[a-z])/;
 
 /** The version a repository's root manifests declare, or null. `files` maps a file name to its text. */
 export function declaredVersion(files) {

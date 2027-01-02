@@ -66,7 +66,7 @@ test('a malformed version fails, and a Python pre-release does not', () => {
   for (const version of ['1.2', 'v1.2.0', '1.2.0.1', 'next']) {
     assert.match(problems({ version, tags: ['v1.0.0'], released: true })[0], /is not X\.Y\.Z/);
   }
-  for (const version of ['1.2.0rc1', '1.2.0.dev1', '1.2.0-rc.1']) {
+  for (const version of ['1.2.0rc1', '1.2.0.dev1', '1.2.0rc1.dev1', '1.2.0-rc.1', '1.2.0-rc.1+build.5']) {
     assert.deepEqual(problems({ version, tags: ['v1.0.0'], released: true }), []);
   }
 });
